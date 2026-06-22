@@ -1,0 +1,127 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Log In";
+}
+
+<style>
+    .login-container {
+        min-height: calc(80vh - 120px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .login-card {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+        max-width: 420px;
+        width: 100%;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+
+    .login-card:hover {
+        transform: translateY(-2px);
+    }
+
+    .login-header {
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(168, 85, 247, 0.1));
+        padding: 2.5rem 2rem 1.5rem;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .login-logo {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        width: 60px;
+        height: 60px;
+        border-radius: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    .login-body {
+        padding: 2rem;
+    }
+
+    .form-floating > .form-control:focus ~ label::after,
+    .form-floating > .form-control:not(:placeholder-shown) ~ label::after {
+        background-color: transparent !important;
+    }
+
+    .form-control-custom {
+        border-radius: 10px;
+        border: 1.5px solid #cbd5e1;
+        padding: 1rem 0.75rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control-custom:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+    }
+
+    .btn-login {
+        padding: 0.75rem;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+</style>
+
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <div class="login-logo">
+                <i class="bi bi-check2-square"></i>
+            </div>
+            <h3 class="fw-bold text-dark mb-1">Welcome Back</h3>
+            <p class="text-muted mb-0">Log in to manage your daily tasks</p>
+        </div>
+        <div class="login-body">
+            <form asp-action="Login" method="post">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger p-2 small border-0 rounded-3 mb-3"></div>
+
+                <!-- Username Input -->
+                <div class="form-floating mb-3">
+                    <input asp-for="Username" class="form-control form-control-custom" id="usernameInput" placeholder="admin" autocomplete="username" />
+                    <label asp-for="Username"><i class="bi bi-person me-1"></i> Username</label>
+                    <span asp-validation-for="Username" class="text-danger small mt-1 d-block"></span>
+                </div>
+
+                <!-- Password Input -->
+                <div class="form-floating mb-4">
+                    <input asp-for="Password" class="form-control form-control-custom" id="passwordInput" type="password" placeholder="Password" autocomplete="current-password" />
+                    <label asp-for="Password"><i class="bi bi-lock me-1"></i> Password</label>
+                    <span asp-validation-for="Password" class="text-danger small mt-1 d-block"></span>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary-custom w-100 btn-login">
+                    Sign In <i class="bi bi-arrow-right-short ms-1"></i>
+                </button>
+            </form>
+            
+            <div class="mt-4 text-center">
+                <small class="text-muted">
+                    <i class="bi bi-info-circle me-1"></i> Hint: Default login is <code>admin</code> / <code>Password123!</code>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

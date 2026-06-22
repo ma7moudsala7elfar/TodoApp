@@ -1,0 +1,157 @@
+@model TodoTask
+@{
+    var isEdit = Model.Id > 0;
+    ViewData["Title"] = isEdit ? "Edit Task" : "Create Task";
+}
+
+<style>
+    .form-container {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .form-card {
+        background: white;
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.03);
+        overflow: hidden;
+    }
+
+    .form-card-header {
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.03), rgba(168, 85, 247, 0.03));
+        padding: 2rem 2rem 1.5rem;
+        border-bottom: 1px solid var(--card-border);
+    }
+
+    .form-card-body {
+        padding: 2rem;
+    }
+
+    .form-label-custom {
+        font-weight: 600;
+        color: #475569;
+        font-size: 0.875rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control-custom {
+        border-radius: 10px;
+        border: 1.5px solid #cbd5e1;
+        padding: 0.75rem 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control-custom:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+    }
+
+    .switch-custom {
+        padding-left: 3rem;
+    }
+
+    .switch-custom .form-check-input {
+        width: 3rem;
+        height: 1.5rem;
+        margin-left: -3rem;
+        cursor: pointer;
+    }
+
+    .switch-custom .form-check-input:checked {
+        background-color: var(--success);
+        border-color: var(--success);
+    }
+
+    .switch-custom .form-check-label {
+        padding-top: 0.1rem;
+        font-weight: 600;
+        color: #475569;
+        cursor: pointer;
+    }
+
+    .btn-action-group {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .btn-submit {
+        flex: 2;
+        padding: 0.75rem;
+        font-weight: 600;
+        border-radius: 10px;
+    }
+
+    .btn-cancel {
+        flex: 1;
+        padding: 0.75rem;
+        font-weight: 600;
+        border-radius: 10px;
+    }
+</style>
+
+<div class="form-container">
+    <div class="mb-4">
+        <a asp-action="Index" class="text-decoration-none text-muted fw-semibold small">
+            <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <div class="form-card">
+        <div class="form-card-header">
+            <h3 class="fw-bold text-dark mb-1">@(isEdit ? "Edit Task" : "Create a Task")</h3>
+            <p class="text-muted mb-0">@(isEdit ? "Modify task details and update changes." : "Fill in the details below to schedule a task.")</p>
+        </div>
+        <div class="form-card-body">
+            <form asp-action="Upsert" method="post">
+                @Html.AntiForgeryToken()
+                
+                <!-- Hidden inputs -->
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="UserId" />
+
+                <!-- Title Field -->
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label-custom">Task Title</label>
+                    <input asp-for="Title" class="form-control form-control-custom" placeholder="e.g., Design project landing page" />
+                    <span asp-validation-for="Title" class="text-danger small mt-1 d-block"></span>
+                </div>
+
+                <!-- Description Field -->
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label-custom">Description (Optional)</label>
+                    <textarea asp-for="Description" class="form-control form-control-custom" rows="4" placeholder="Describe the task expectations, details, or notes..."></textarea>
+                    <span asp-validation-for="Description" class="text-danger small mt-1 d-block"></span>
+                </div>
+
+                <!-- Due Date Field -->
+                <div class="mb-4">
+                    <label asp-for="DueDate" class="form-label-custom">Due Date</label>
+                    <input asp-for="DueDate" type="date" class="form-control form-control-custom" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                    <span asp-validation-for="DueDate" class="text-danger small mt-1 d-block"></span>
+                </div>
+
+                <!-- Status Switch (Only if editing, or optionally if creating too to start completed) -->
+                <div class="mb-3 bg-light p-3 rounded-3 border">
+                    <div class="form-check form-switch switch-custom mb-0">
+                        <input asp-for="IsCompleted" class="form-check-input" type="checkbox" role="switch" id="taskCompletedSwitch" />
+                        <label class="form-check-label" for="taskCompletedSwitch">Mark as Completed</label>
+                    </div>
+                </div>
+
+                <!-- Form Submissions -->
+                <div class="btn-action-group">
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-cancel">Cancel</a>
+                    <button type="submit" class="btn btn-primary-custom btn-submit">
+                        @(isEdit ? "Update Task" : "Add Task") <i class="bi bi-check2-circle ms-1"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
